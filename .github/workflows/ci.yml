@@ -8,9 +8,11 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # Prebuilt binaries: apt-get install ffmpeg can hang for many minutes on runner mirrors.
+      - uses: AnimMouse/setup-ffmpeg@v1
       - uses: astral-sh/setup-uv@v5
       # Fast tests use fake engines, so the heavy `models` extra is not installed in CI.
       - run: uv sync --extra dev
@@ -21,6 +23,7 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
