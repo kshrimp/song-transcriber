@@ -1,0 +1,67 @@
+[project]
+name = "song-transcriber"
+version = "0.1.0"
+description = "Transcribe an instrument from a jazz recording into a synced, readable score."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "python-multipart>=0.0.9",
+  "music21>=9.1",
+  "numpy>=1.26",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+# Heavy ML stack. Not needed for unit/API tests (they use fake engines).
+models = [
+  "torch>=2.3,<2.15",  # 2.15 (cu132) segfaults on CUDA init under WSL2
+  "demucs>=4.0.1",
+  "basic-pitch>=0.4",
+  "onnxruntime>=1.17",  # Basic Pitch backend (TensorFlow is excluded below)
+  "setuptools<81",  # basic-pitch still imports pkg_resources
+  "audioread>=3.0",  # undeclared dependency of piano-transcription-inference
+  "piano-transcription-inference>=0.0.6",
+  "beat-this @ git+https://github.com/CPJKU/beat_this.git",
+]
+dev = [
+  "pytest>=8",
+  "httpx>=0.27",
+  "ruff>=0.6",
+  "pyright>=1.1.380",
+]
+eval = ["mir_eval>=0.7"]
+
+[tool.uv]
+package = false
+# basic-pitch pins TensorFlow < 2.15.1, which has no Python 3.12 wheels. We run its bundled
+# ONNX model with onnxruntime instead, so TensorFlow is dropped from resolution entirely.
+override-dependencies = ["tensorflow ; sys_platform == 'never'"]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+markers = ["slow: runs the real ML models (deselect with -m 'not slow')"]
+addopts = "-m 'not slow'"
+
+[tool.pyright]
+include = ["backend/app"]
+extraPaths = ["backend"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+strict = ["backend/app/core"]
+reportMissingImports = "warning"
+reportMissingTypeStubs = false

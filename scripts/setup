@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Install everything: Python deps (incl. ML models) and frontend deps.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+command -v ffmpeg >/dev/null || { echo "ffmpeg is required (e.g. sudo apt install ffmpeg)"; exit 1; }
+uv sync --extra dev --extra models --extra eval
+(cd frontend && npm install)
+echo "Done. Start the app with: scripts/dev"

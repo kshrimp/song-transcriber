@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song Transcriber</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎼</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand">Song Transcriber</a>
+    </header>
+
+    <main>
+      <section id="upload-screen" class="screen centered" hidden>
+        <h1>Turn a jazz recording into a score</h1>
+        <p class="lede">Pick the instrument you want, then drop an audio or video file.</p>
+        <div id="instrument-picker" class="segmented large" role="radiogroup"></div>
+        <label id="dropzone" class="dropzone">
+          <input id="file-input" type="file" accept="audio/*,video/*" hidden />
+          <strong>Drop a recording here</strong>
+          <span>or click to choose a file · audio or video, up to 100 MB and 4 minutes</span>
+        </label>
+        <p id="upload-error" class="error" hidden></p>
+      </section>
+
+      <section id="processing-screen" class="screen centered" hidden>
+        <div id="spinner" class="spinner" aria-hidden="true"></div>
+        <p id="stage-label" class="stage" aria-live="polite"></p>
+        <p id="processing-hint" class="hint">
+          Separating a full recording takes a few minutes. You can leave this page open.
+        </p>
+        <p id="processing-error" class="error" hidden></p>
+        <div id="alternatives" class="alternatives" hidden></div>
+        <a id="restart" href="/" class="button" hidden>Try another file</a>
+      </section>
+
+      <section id="score-screen" class="screen score-screen" hidden>
+        <div class="score-header">
+          <div class="score-title">
+            <span id="filename" class="filename"></span>
+            <span id="meta" class="meta"></span>
+          </div>
+          <div id="instrument-tabs" class="segmented" role="tablist"></div>
+          <label id="transpose-control" class="transpose" hidden>
+            Transpose
+            <select id="transpose">
+              <option value="concert">Concert</option>
+              <option value="bb">B♭ (tenor sax, trumpet)</option>
+              <option value="eb">E♭ (alto, bari sax)</option>
+            </select>
+          </label>
+          <span id="part-status" class="part-status" aria-live="polite"></span>
+          <div class="downloads">
+            <a id="download-xml" class="button small" download>MusicXML</a>
+            <a id="download-midi" class="button small" download>MIDI</a>
+          </div>
+        </div>
+
+        <div id="score" class="score">
+          <div id="cursor" class="cursor" hidden></div>
+        </div>
+
+        <div class="playerbar">
+          <button id="play" class="play" aria-label="Play">▶</button>
+          <span id="time" class="time">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+          <span id="duration" class="time">0:00</span>
+          <div class="segmented small" role="radiogroup" aria-label="Audio source">
+            <button data-source="mix" aria-pressed="true">Full mix</button>
+            <button data-source="isolated" aria-pressed="false">Isolated</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

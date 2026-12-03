@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Note-level accuracy of one instrument against a reference MIDI (SPEC-v1 §7, A2/A3).
+#   scripts/eval recording.wav reference.mid --instrument horns
+# Eval data stays local (eval-data/ is git-ignored): never commit it.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd backend && exec ../.venv/bin/python -m app.evaluate "$@"

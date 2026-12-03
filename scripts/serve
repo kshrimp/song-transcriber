@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Production-style: build the frontend once, serve it and the API from one process on :8000.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+(cd frontend && npm run build)
+cd backend && exec ../.venv/bin/uvicorn --factory app.main:create_app --port "${PORT:-8000}"

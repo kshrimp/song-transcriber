@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Fast tests (no ML models). Pass --slow to also run the real-model tests.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if [[ "${1:-}" == "--slow" ]]; then
+  .venv/bin/pytest -m "" "${@:2}"
+else
+  .venv/bin/pytest "$@"
+fi
+(cd frontend && npx vitest run)

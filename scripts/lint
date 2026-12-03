@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+.venv/bin/ruff check backend
+.venv/bin/ruff format --check backend
+.venv/bin/pyright
+(cd frontend && npx tsc --noEmit && npx eslint src tests && npx prettier --check src tests)

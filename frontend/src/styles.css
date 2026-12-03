@@ -1,0 +1,300 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e3e3e8;
+  --bg: #f6f6f8;
+  --paper: #ffffff;
+  --accent: #d9480f;
+  --accent-soft: #fff0e8;
+  --radius: 10px;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.topbar {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.screen {
+  flex: 1;
+  min-width: 0;
+}
+
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.lede,
+.hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  color: #c92a2a;
+}
+
+/* Segmented controls: instrument picker, tabs, audio source */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 3px;
+  gap: 2px;
+}
+
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 7px;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.segmented button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.alternatives {
+  display: flex;
+  gap: 8px;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.segmented.large button {
+  padding: 10px 22px;
+  font-size: 1.05rem;
+}
+
+.segmented.small button {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.dropzone {
+  width: min(560px, 100%);
+  padding: 48px 24px;
+  border: 2px dashed #c7c7cc;
+  border-radius: 16px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.dropzone span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dropzone.over,
+.dropzone:hover {
+  border-color: var(--accent);
+}
+
+.dropzone.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stage {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.button.small {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* Score screen */
+.score-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.score-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 10px 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.score-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.filename {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+
+.meta,
+.part-status,
+.transpose {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.downloads {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.score {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--paper);
+  padding: 0 12px;
+}
+
+.score .page svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.score g.note,
+.score g.chord,
+.score g.rest {
+  cursor: pointer;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0.85;
+  pointer-events: none;
+  border-radius: 1px;
+  will-change: transform;
+}
+
+.playerbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.play {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: 3.2em;
+}
+
+#seek {
+  flex: 1;
+  accent-color: var(--accent);
+}
